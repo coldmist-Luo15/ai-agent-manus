@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: ai-agent
+  profiles:
+    active: local
+  ai:
+    dashscope:
+      # API Key 配置已移至 application-local.yml（不提交 Git）
+      # 请在 application-local.yml 中配置您的密钥
+      api-key: ${DASHSCOPE_API_KEY:}
+      chat:
+        options:
+          model: qwen-max
+    mcp:
+      client:
+#        stdio:
+#          servers-configuration: classpath:mcp-server.json
+        sse:
+          connections:
+            server1:
+              url: http://localhost:8127
+
+
+
+
+# 以下向量数据库（PgVector）及数据源配置已废弃，项目改为以读取本地文件为主
+# 如需使用向量数据库，请在 application-local.yml 中配置以下内容：
+#    vectorstore: #配置向量存储
+#      pgvector:
+#        index-type: HNSW
+#        dimensions: 1536
+#        distance-type: COSINE_DISTANCE
+#        max-document-batch-size: 10000 # 单次加载文档最多加载多少个
+#  datasource:
+#    url: jdbc:postgresql://your-db-host:5432/your-database-name
+#    username: your-db-username
+#    password: your-db-password
+
+
+
+server:
+  port: 8124
+  servlet:
+    context-path: /api
+# springdoc-openapi config
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.yupi.yuaiagent.controller
+# knife4j config
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+# searchApi 联网搜索工具
+# API Key 配置已移至 application-local.yml（不提交 Git）
+search-api:
+  api-key: ${SEARCH_API_KEY:}
